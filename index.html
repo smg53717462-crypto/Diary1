@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="3줄 다이어리" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <title>하루 3줄 다이어리 · 종결판</title>
+
+  <!-- 홈 화면/브라우저 아이콘 연결 (저장소 루트의 icon.png 사용) -->
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon.png" />
+  <script>
+    (function () {
+      try {
+        const iconUrl = new URL("./icon.png", window.location.href).href;
+        const manifest = {
+          name: "하루 3줄 다이어리",
+          short_name: "3줄 다이어리",
+          start_url: "./",
+          scope: "./",
+          display: "standalone",
+          background_color: "#FAF8F5",
+          theme_color: "#7A6352",
+          icons: [
+            { src: iconUrl, sizes: "192x192", type: "image/png" },
+            { src: iconUrl, sizes: "512x512", type: "image/png" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (_) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --text: #2C2724;
+      --muted: #8C8279;
+      --accent: #7A6352;
+      --accent-soft: #EFEAE4;
+      --border: #E8E1D9;
+      --star-on: #E3A03B;
+      --star-off: #DDD5CC;
+      --danger: #C95B4E;
+      --ok: #3D8B6E;
+    }
+
+    body.dark {
+      --bg: #171513;
+      --card: #221F1D;
+      --text: #F2ECE6;
+      --muted: #A69C92;
+      --accent: #C7A487;
+      --accent-soft: #312B27;
+      --border: #38322D;
+      --star-on: #F0B44B;
+      --star-off: #4A433D;
+      --danger: #E07A6E;
+      --ok: #58B391;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .app { width: 100%; max-width: 520px; padding: 18px 16px 104px; }
+
+    header { margin-bottom: 14px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .brand { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+    .icon-actions { display: flex; gap: 6px; }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.05rem; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    .date-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .date-title { font-size: 1.15rem; font-weight: 700; }
+    .date-picker {
+      border: 1px solid var(--border);
+      background: var(--card
